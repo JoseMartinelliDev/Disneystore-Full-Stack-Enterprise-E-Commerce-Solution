@@ -1,0 +1,81 @@
+.home-container {
+  padding: 0;
+}
+
+.welcome-banner {
+  position: relative;
+  text-align: center;
+  padding: 6rem 2rem;
+  border-radius: 0;
+  margin-bottom: 2rem;
+  background-image: url('../../assets/GIFs/gif_disneystore.gif');
+  
+  background-size: cover;
+  background-position: center;
+  color: white;
+}
+
+.welcome-banner::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1;
+}
+
+.welcome-banner h1,
+.welcome-banner p {
+  position: relative;
+  z-index: 2;
+}
+
+.welcome-banner h1 {
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+.welcome-banner p {
+  font-size: 1.3rem;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
+}
+
+.disney-font {
+  font-family: 'Waltograph', cursive;
+  font-weight: normal;
+  font-size: 3.5rem;
+}
+
+.featured-products {
+  padding: 0 2rem;
+}
+
+.featured-products h2 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 2px solid #eee;
+  padding-bottom: 0.5rem;
+}
+
+.view-all-link {
+  text-align: center;
+  margin-top: 2rem;
+  padding-bottom: 2rem;
+}
+
+.view-all-link a {
+  padding: 0.8rem 1.5rem;
+  background-color: #007bff;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+  font-weight: bold;
+}
+
+.view-all-link a:hover {
+  background-color: #0056b3;
+}

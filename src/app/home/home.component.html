@@ -1,0 +1,30 @@
+<div class="home-container">
+
+  <section class="welcome-banner">
+    <h1>Bem-vindo à <span class="disney-font">Disney</span>store</h1>
+    <p>O lugar onde todos os seus sonhos se tornam realidade.</p>
+  </section>
+
+  <section class="featured-products">
+    <h2>Produtos em Destaque</h2>
+    
+    <div *ngIf="isLoading" class="loading">
+      <p>A carregar destaques...</p>
+    </div>
+
+    <div class="product-grid">
+      <div *ngFor="let product of featuredProducts" class="product-card">
+        <img [src]="product.imageUrl" [alt]="product.name" class="product-image">
+        <div class="product-info">
+          <h3>{{ product.name }}</h3>
+          <p class="product-price">{{ product.price | currency:'BRL' }}</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="view-all-link">
+      <a routerLink="/products">Ver todos os produtos</a>
+    </div>
+  </section>
+
+</div>

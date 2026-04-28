@@ -1,0 +1,76 @@
+<div class="profile-container">
+  <h1>Meu Perfil</h1>
+
+  <div *ngIf="isLoading" class="loading">
+    <p>A carregar perfil...</p>
+  </div>
+
+  <form *ngIf="!isLoading" (ngSubmit)="onSubmit()">
+    
+    <fieldset>
+      <legend>Dados Pessoais</legend>
+      <div>
+        <label for="name">Nome Completo:</label>
+        <input type="text" id="name" [(ngModel)]="profileData.name" name="name" required>
+      </div>
+      <div>
+        <label for="cpf">CPF:</label>
+        <input type="text" id="cpf" [(ngModel)]="profileData.cpf" name="cpf" required>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Dados de Login</legend>
+      <div>
+        <label for="email">Email (Username):</label>
+        <input type="email" id="email" [(ngModel)]="profileData.username" name="username" required>
+      </div>
+      <div>
+        <label for="password">Nova Senha:</label>
+        <input type="password" id="password" [(ngModel)]="profileData.password" name="password" 
+               placeholder="Deixe em branco para não alterar">
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Morada</legend>
+      <div>
+        <label for="cep">CEP:</label>
+        <input type="text" id="cep" [(ngModel)]="profileData.address.cep" name="cep" required (blur)="onCepBlur()">
+      </div>
+      <div>
+        <label for="rua">Rua:</label>
+        <input type="text" id="rua" [(ngModel)]="profileData.address.rua" name="rua" required>
+      </div>
+      <div>
+        <label for="numero">Número:</label>
+        <input type="text" id="numero" [(ngModel)]="profileData.address.numero" name="numero" required>
+      </div>
+      <div>
+        <label for="complemento">Complemento:</label>
+        <input type="text" id="complemento" [(ngModel)]="profileData.address.complemento" name="complemento">
+      </div>
+      <div>
+        <label for="bairro">Bairro:</label>
+        <input type="text" id="bairro" [(ngModel)]="profileData.address.bairro" name="bairro" required>
+      </div>
+      <div>
+        <label for="cidade">Cidade:</label>
+        <input type="text" id="cidade" [(ngModel)]="profileData.address.cidade" name="cidade" required>
+      </div>
+      <div>
+        <label for="estado">Estado (UF):</label>
+        <input type="text" id="estado" [(ngModel)]="profileData.address.estado" name="estado" required maxlength="2">
+      </div>
+    </fieldset>
+
+    <button type="submit">Salvar Alterações</button>
+  </form>
+
+  <div *ngIf="successMessage" class="success-message">
+    <p>{{ successMessage }}</p>
+  </div>
+  <div *ngIf="errorMessage" class="error-message">
+    <p>{{ errorMessage }}</p>
+  </div>
+</div>

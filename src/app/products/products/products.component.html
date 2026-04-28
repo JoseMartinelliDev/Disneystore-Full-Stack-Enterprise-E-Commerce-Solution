@@ -1,0 +1,52 @@
+<div class="page-container">
+  <h1>Nossos Produtos</h1>
+
+  <div class="filter-controls">
+    <button (click)="filterByCategory('NEW')">Novos</button>
+    <button (click)="filterByCategory('TRENDING')">Em alta</button>
+    <button (click)="filterByCategory('ALL')">Todos</button> 
+    <button (click)="filterByCategory('CLOTHING')">Roupas</button>
+    <button (click)="filterByCategory('TOYS')">Brinquedos</button>
+    <button (click)="filterByCategory('ACCESSORIES')">Acessórios</button>
+    <button (click)="filterByCategory('COLLECTIBLES')">Colecionáveis</button>
+    <button (click)="filterByCategory('LEGO')">Lego</button>
+    <button (click)="filterByCategory('FOODS')">Comidas</button>
+  </div>
+
+  <div *ngIf="isLoading" class="loading">
+    <p>A carregar produtos...</p>
+  </div>
+
+  <div *ngIf="errorMessage" const="errorMessage" class="error">
+    <p>{{ errorMessage }}</p>
+  </div>
+
+  <div *ngIf="!isLoading && !errorMessage" class="product-grid">
+    
+    <div *ngFor="let product of filteredProducts" class="product-card">
+      <img [src]="product.imageUrl" [alt]="product.name" class="product-image">
+      
+      <div class="product-info">
+        <h3>{{ product.name }}</h3>
+        
+        <p class="product-price">
+          {{ product.price | currency:'BRL' }}
+        </p>
+        
+        <p class="product-description">{{ product.description }}</p>
+        
+        <button 
+          class="add-to-cart-btn"
+          (click)="addToCart(product.id)"
+        >
+          Adicionar ao Carrinho
+        </button>
+      </div>
+    </div>
+
+    <div *ngIf="filteredProducts.length === 0 && !isLoading" class="no-products">
+      <p>Nenhum produto encontrado nesta categoria.</p>
+    </div>
+
+  </div>
+</div>

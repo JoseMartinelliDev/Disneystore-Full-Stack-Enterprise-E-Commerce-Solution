@@ -1,0 +1,66 @@
+<div class="page-container">
+  <h1>Seu Carrinho</h1>
+
+  <div *ngIf="isLoading" class="loading">
+    <p>A carregar o seu carrinho...</p>
+  </div>
+  <div *ngIf="errorMessage" class="error">
+    <p>{{ errorMessage }}</p>
+  </div>
+
+  <div *ngIf="cart && !isLoading && !errorMessage" class="cart-container">
+    
+    <div *ngIf="cart.items.length === 0" class="cart-empty">
+      <p>O seu carrinho está vazio.</p>
+      <a routerLink="/products">Continuar a comprar</a>
+    </div>
+
+    <div *ngIf="cart.items.length > 0" class="cart-content">
+      
+      <div class="cart-items-list">
+        <div *ngFor="let item of cart.items" class="cart-item">
+          <img [src]="item.product.imageUrl" [alt]="item.product.name" class="item-image">
+          
+          <div class="item-details">
+            <h3>{{ item.product.name }}</h3>
+            <p>{{ item.product.price | currency:'BRL' }}</p>
+          </div>
+          
+          <div class="item-actions">
+            <label>Qtd:</label>
+            <input 
+              type="number" 
+              [(ngModel)]="item.quantity" 
+              (change)="updateQuantity(item)"
+              min="0" 
+              class="quantity-input"
+            >
+            <button (click)="removeItem(item.product.id)" class="remove-btn">
+              Remover
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cart-summary">
+        <h2>Resumo do Pedido</h2>
+        <div class="summary-line">
+          <span>Subtotal:</span>
+          <span>{{ getTotalPrice() | currency:'BRL' }}</span>
+        </div>
+        <div class="summary-line">
+          <span>Frete:</span>
+          <span>A calcular</span>
+        </div>
+        <hr>
+        <div class="summary-total">
+          <strong>Total:</strong>
+          <strong>{{ getTotalPrice() | currency:'BRL' }}</strong>
+        </div>
+        <button (click)="proceedToCheckout()" class="checkout-btn">
+          Finalizar Compra
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,69 @@
+<nav class="navbar">
+  <div class="navbar-brand">
+    <a routerLink="/">
+      <span class="disney-font">Disney</span>store
+    </a>
+  </div>
+
+  <ul class="navbar-links">
+    <li>
+      <a 
+        routerLink="/" 
+        routerLinkActive="active-link"
+        [routerLinkActiveOptions]="{exact: true}"
+      >
+        Home
+      </a>
+    </li>
+    
+    <li *ngIf="authService.isAdmin()">
+      <a 
+        routerLink="/admin/products" 
+        routerLinkActive="active-link"
+      >
+        Gerenciar Produtos
+      </a>
+    </li>
+
+    <li *ngIf="!authService.isAdmin()">
+      <a 
+        routerLink="/products" 
+        routerLinkActive="active-link"
+      >
+        Produtos
+      </a>
+    </li>
+
+    <li *ngIf="!authService.isLoggedIn()">
+      <a 
+        routerLink="/login" 
+        routerLinkActive="active-link"
+      >
+        Login
+      </a>
+    </li>
+    
+    <ng-container *ngIf="authService.isUser()">
+      <li>
+        <a routerLink="/cart" routerLinkActive="active-link">
+          Carrinho
+        </a>
+      </li>
+      <li>
+        <a routerLink="/orders" routerLinkActive="active-link">
+          Meus Pedidos
+        </a>
+      </li>
+    </ng-container>
+    
+    <li *ngIf="authService.isLoggedIn()" class="profile-menu">
+      <a (click)="toggleProfileMenu()" class="profile-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+      </a>
+      <div *ngIf="isProfileMenuOpen" class="profile-dropdown">
+        <a routerLink="/profile" (click)="toggleProfileMenu()">Meu Perfil</a>
+        <a (click)="logout()">Logout</a>
+      </div>
+    </li>
+  </ul>
+</nav>

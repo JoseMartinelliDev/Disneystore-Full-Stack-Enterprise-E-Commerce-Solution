@@ -1,0 +1,46 @@
+<div class="page-container">
+  <h1>Meus Pedidos</h1>
+
+  <div *ngIf="isLoading" class="loading">
+    <p>A carregar o seu histórico...</p>
+  </div>
+
+  <div *ngIf="errorMessage" class="error">
+    <p>{{ errorMessage }}</p>
+  </div>
+
+  <div *ngIf="!isLoading && orders.length === 0 && !errorMessage" class="no-orders">
+    <p>Você ainda não fez nenhum pedido.</p>
+  </div>
+
+  <div *ngIf="!isLoading && orders.length > 0" class="order-list">
+    
+    <div *ngFor="let order of orders" class="order-card">
+      
+      <div class="order-header">
+        <div>
+          <strong>Pedido Nº:</strong> {{ order.id }}
+        </div>
+        <div>
+          <strong>Data:</strong> 
+          {{ order.orderDate | date:'dd/MM/yyyy' }}
+        </div>
+        <div>
+          <strong>Status:</strong> {{ order.status }}
+        </div>
+        <div>
+          <strong>Total:</strong> {{ order.totalPrice | currency:'BRL' }}
+        </div>
+      </div>
+
+      <div class="order-items">
+        <h4>Itens deste Pedido:</h4>
+        <div *ngFor="let item of order.items" class="order-item">
+          <span>{{ item.quantity }}x</span>
+          <span>{{ item.productName }}</span>
+          <span>{{ item.unitPriceAtPurchase | currency:'BRL' }} (cada)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

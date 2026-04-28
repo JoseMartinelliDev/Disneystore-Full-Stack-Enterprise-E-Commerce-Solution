@@ -1,0 +1,86 @@
+<div class="admin-container">
+  <div class="admin-header">
+    <h1>Gerenciar Produtos</h1>
+    <button (click)="openCreateModal()" class="btn btn-primary">
+      Adicionar Novo Produto
+    </button>
+  </div>
+
+  <div *ngIf="isLoading" class="loading">
+    <p>A carregar produtos...</p>
+  </div>
+
+  <table *ngIf="!isLoading && products.length > 0" class="products-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Imagem</th>
+        <th>Nome</th>
+        <th>Preço</th>
+        <th>Stock</th>
+        <th>Categorias</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let product of products">
+        <td>{{ product.id }}</td>
+        <td><img [src]="product.imageUrl" [alt]="product.name" class="table-img"></td>
+        <td>{{ product.name }}</td>
+        <td>{{ product.price | currency:'BRL' }}</td>
+        <td>{{ product.stockQuantity }}</td>
+        <td>{{ product.categories }}</td>
+        <td class="actions-cell">
+          <button (click)="openEditModal(product)" class="btn btn-secondary">Editar</button>
+          <button (click)="onDeleteProduct(product.id)" class="btn btn-danger">Apagar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="!isLoading && products.length === 0" class="no-products">
+    <p>Nenhum produto encontrado. Comece por adicionar um!</p>
+  </div>
+</div>
+
+<div *ngIf="isModalOpen" class="modal-overlay" (click)="closeModal()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <h2>{{ currentProduct.id ? 'Editar Produto' : 'Adicionar Novo Produto' }}</h2>
+    
+    <form (ngSubmit)="onProductSubmit()">
+      <div>
+        <label for="name">Nome:</label>
+        <input type="text" id="name" [(ngModel)]="currentProduct.name" name="name" required>
+      </div>
+      <div>
+        <label for="description">Descrição:</label>
+        <input type="text" id="description" [(ngModel)]="currentProduct.description" name="description" required>
+      </div>
+      <div>
+        <label for="price">Preço (R$):</label>
+        <input type="number" id="price" [(ngModel)]="currentProduct.price" name="price" required>
+      </div>
+      <div>
+        <label for="stockQuantity">Stock (Qtd):</label>
+        <input type="number" id="stockQuantity" [(ngModel)]="currentProduct.stockQuantity" name="stockQuantity" required>
+      </div>
+      <div>
+        <label for="imageUrl">URL da Imagem:</label>
+        <input type="text" id="imageUrl" [(ngModel)]="currentProduct.imageUrl" name="imageUrl" required>
+      </div>
+      <div>
+        <label for="categories">Categorias (separadas por ;):</label>
+        <input type="text" id="categories" [(ngModel)]="currentProduct.categories" name="categories" required>
+      </div>
+      <div>
+        <label for="isAvailable">Disponível:</label>
+        <input type="checkbox" id="isAvailable" [(ngModel)]="currentProduct.isAvailable" name="isAvailable" class="form-check">
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" (click)="closeModal()" class="btn btn-secondary">Cancelar</button>
+        <button type="submit" class="btn btn-primary">Salvar</button>
+      </div>
+    </form>
+  </div>
+</div>
